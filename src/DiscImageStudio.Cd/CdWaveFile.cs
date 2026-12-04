@@ -42,7 +42,8 @@ internal static class CdWaveFile
             $"FILE \"{Path.GetFileName(wavePath)}\" WAVE\r\n"
             + "  TRACK 01 AUDIO\r\n"
             + "    INDEX 01 00:00:00\r\n",
-            new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+            // No BOM: Nero Burning ROM and other CUE readers reject a sheet that starts with one.
+            new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         return cuePath;
     }
 

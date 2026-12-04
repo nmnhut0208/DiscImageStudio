@@ -331,7 +331,9 @@ internal static class CdAudioCompatibilityTests
 
     private static void ValidateCueFile(string wavPath)
     {
-        string[] lines = File.ReadAllText(Path.ChangeExtension(wavPath, ".cue"))
+        byte[] cue = File.ReadAllBytes(Path.ChangeExtension(wavPath, ".cue"));
+        True(!cue.AsSpan().StartsWith("﻿"u8), "WAV cue has no UTF-8 BOM");
+        string[] lines = Encoding.UTF8.GetString(cue)
             .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         Equal(3, lines.Length, "WAV cue line count");
         Equal($"FILE \"{Path.GetFileName(wavPath)}\" WAVE", lines[0], "WAV cue declares container format");

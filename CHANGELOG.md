@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 中文
+
+- 导出 WAV 时生成的 CUE 文件不再带 UTF-8 BOM，Nero Burning ROM 等刻录软件可直接读取。
+
+### English
+
+- The CUE sheet written next to an exported WAV no longer starts with a UTF-8 BOM, so Nero Burning ROM and similar burning tools can open it.
+
 ## [1.8.0] - 2026-12-02
 
 ### 中文
