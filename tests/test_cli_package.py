@@ -25,7 +25,10 @@ def check_package(executable: Path) -> None:
         run("selftest")
         run("cd-generate", "--input", "input image.png", "--output", "track.wav", "--sectors", "2")
         check_size("track.wav", 44 + 2 * 2352)
-        if 'FILE "track.wav" WAVE' not in (work / "track.cue").read_text(encoding="utf-8-sig"):
+        cue = (work / "track.cue").read_bytes()
+        if cue.startswith(b"\xef\xbb\xbf"):
+            raise ValueError("CUE must not start with a UTF-8 BOM; Nero and other burners reject it")
+        if 'FILE "track.wav" WAVE' not in cue.decode("utf-8"):
             raise ValueError("CUE does not reference the generated WAV")
 
         run("solve", "--image", "input image.png", "--iso-output", "dvd.iso",
